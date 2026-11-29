@@ -33,6 +33,7 @@ in
     flake.homeModules.emacs
     flake.homeModules.vscode
     flake.homeModules.firefox
+    flake.homeModules.password-store
   ];
 
   home = {
