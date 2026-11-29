@@ -5,5 +5,5 @@
   programs.gpg.enable = true;
 
   # gpg-agent: Deamon program to manage secret keys and passphrases
-  programs.gpg-agent.enable = true;
+  services.gpg-agent.enable = true;
 }
