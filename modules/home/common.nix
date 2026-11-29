@@ -3,6 +3,7 @@
 {
   imports = [
     flake.homeModules.git
+    flake.homeModules.gpg
   ];
 
   # Shell integration settings
