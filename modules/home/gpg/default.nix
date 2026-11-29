@@ -21,4 +21,5 @@ in
   services.gpg-agent.enable = true;
   services.gpg-agent.pinentry.package = pinentry-package;
   services.gpg-agent.pinentry.program = cfg.pinentry-package.meta.mainProgram;
+  services.gpg-agent.enableSshSupport = true;
 }
