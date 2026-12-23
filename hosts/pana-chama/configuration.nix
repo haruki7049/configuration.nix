@@ -17,12 +17,6 @@
   # Host name
   networking.hostName = "pana-chama";
 
-  # Time zone
-  time.timeZone = "Asia/Tokyo";
-
-  # Locale
-  i18n.defaultLocale = "en_US.UTF-8";
-
   services = {
     # systemd-logind
     logind.settings.Login = {
