@@ -5,7 +5,7 @@
 }:
 
 let
-  wallpaper-path = "${pkgs.callPackage ../../wallpapers/beef-bowl.nix { }}";
+  wallpaper-path = "${pkgs.callPackage ./beef-bowl.nix { }}";
 in
 
 {

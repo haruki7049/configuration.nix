@@ -3,7 +3,7 @@
 }:
 
 {
-  programs.fd = {
+  services.easyeffects = {
     enable = true;
   };
 }
