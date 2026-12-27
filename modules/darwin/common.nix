@@ -48,6 +48,10 @@
     ];
   };
 
+  environment.systemPackages = [
+    pkgs.utm # Virtual machine runner
+  ];
+
   # home-manager (wired in by blueprint for the users under hosts/<host>/users/).
   # The home modules configure their own nixpkgs (allowUnfree, permittedInsecurePackages),
   # so keep a separate pkgs instance instead of blueprint's default `useGlobalPkgs = true`.
