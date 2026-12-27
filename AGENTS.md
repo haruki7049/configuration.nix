@@ -38,8 +38,8 @@ The flake outputs are generated from the directory layout by [numtide/blueprint]
   shared across Linux / Darwin hosts.
 - `modules/home/` → `homeModules.*`: home-manager settings shared by all hosts: `linux/` and `darwin/` (user `haruki`),
   `root.nix` (user `root`), `claude-code/` (Claude Code with the global `~/.claude/CLAUDE.md`, imported by `linux/`
-  and `darwin/`). Feature modules live under `modules/home/linux/develop/` (`editor`, `shell`, `windowManager`,
-  `xdg`, ...).
+  and `darwin/`). Every feature is its own module, `modules/home/<name>/default.nix` → `homeModules.<name>` (`bat`,
+  `shell`, `hyprland`, `xdg`, ...); `linux/` and `darwin/` only list which of them each platform imports.
 - `treefmt.nix`: treefmt-nix configuration, used by `formatter.nix` (`nix fmt`), `devshell.nix` (`nix develop`) and
   `checks/treefmt.nix` (`checks.<system>.treefmt`).
 - `scripts/`: Nushell scripts used by CI (pushing to Cachix).

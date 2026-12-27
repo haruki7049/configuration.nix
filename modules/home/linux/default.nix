@@ -8,7 +8,30 @@
     flake.homeModules.nyxt
     flake.homeModules.fluidsynth
     flake.homeModules.ashell
-    ./develop
+    flake.homeModules.alacritty
+    flake.homeModules.direnv
+    flake.homeModules.easyeffects
+    flake.homeModules.fuzzel
+    flake.homeModules.hypridle
+    flake.homeModules.hyprland
+    flake.homeModules.hyprpaper
+    flake.homeModules.i3wm
+    flake.homeModules.input-method
+    flake.homeModules.linux-packages
+    flake.homeModules.mako
+    flake.homeModules.mpd
+    flake.homeModules.nix
+    flake.homeModules.polkit-gnome
+    flake.homeModules.shell
+    flake.homeModules.spotifyd
+    flake.homeModules.theme
+    flake.homeModules.xdg
+    flake.homeModules.zellij
+    flake.homeModules.bat
+    flake.homeModules.fd
+    flake.homeModules.fzf
+    flake.homeModules.ripgrep
+    flake.homeModules.zoxide
   ];
 
   xdg = {

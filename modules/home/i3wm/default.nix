@@ -90,7 +90,7 @@ in
 
       startup = [
         {
-          command = "${pkgs.feh}/bin/feh --bg-fill ${pkgs.callPackage ../wallpapers/fanta-hhkb.nix { }}";
+          command = "${pkgs.feh}/bin/feh --bg-fill ${pkgs.callPackage ./fanta-hhkb.nix { }}";
           always = true;
           notification = false;
         }
