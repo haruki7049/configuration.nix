@@ -79,6 +79,9 @@
     xpad-noone.enable = true;
   };
 
+  # Secret service (org.freedesktop.secrets)
+  services.gnome.gnome-keyring.enable = true;
+
   # Polkit & rtkit
   security.polkit.enable = true;
   security.rtkit.enable = true;
