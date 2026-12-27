@@ -48,6 +48,10 @@
     ];
   };
 
+  # Run the Nix daemon at the lowest priority
+  nix.daemonProcessType = "Background";
+  nix.daemonIOLowPriority = true;
+
   environment.systemPackages = [
     pkgs.utm # Virtual machine runner
   ];
