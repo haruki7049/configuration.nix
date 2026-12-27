@@ -44,6 +44,11 @@ in
 
     # Bitwarden SSH agent socket (enable "SSH agent" in the Bitwarden desktop app)
     sessionVariables.SSH_AUTH_SOCK = "${mkHomeDirectory username}/.bitwarden-ssh-agent.sock";
+
+    # Trusted signers for verifying SSH signatures locally (gpg.ssh.allowedSignersFile)
+    file.".ssh/allowed_signers".text = ''
+      haruki7049@mail.haruki7049.dev ${signingKey}
+    '';
   };
 
   # SSH keys are served by Bitwarden, not by gpg-agent
