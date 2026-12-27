@@ -64,11 +64,6 @@ let
     pkgs.qjackctl
     pkgs.sonata # MPD client
   ];
-
-  bitwarden = [
-    pkgs.bitwarden-cli
-    pkgs.bitwarden-desktop
-  ];
 in
 
 {
@@ -89,7 +84,7 @@ in
     };
   };
 
-  home.packages = cli-tools ++ browsers ++ sns ++ desktop-apps ++ bitwarden;
+  home.packages = cli-tools ++ browsers ++ sns ++ desktop-apps;
   home.pointerCursor = {
     enable = true;
     name = "Bibata-Modern-Classic";
@@ -159,7 +154,7 @@ in
 
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [
-    "electron-39.8.10" # pkgs.zulip, pkgs.bitwarden-desktop and etc...
+    "electron-39.8.10" # pkgs.zulip, and etc...
   ];
 
   services.polkit-gnome.enable = true;
