@@ -23,11 +23,6 @@ let
 
   # Public key of the signing key kept in Bitwarden
   signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG7Rjpnf4kB6UIILl8fohRn0Gz1aBYM59OHlEjdPd/gS";
-
-  bitwarden = [
-    pkgs.bitwarden-desktop
-    pkgs.bitwarden-cli
-  ];
 in
 
 {
@@ -46,8 +41,6 @@ in
 
   home = {
     inherit username homeDirectory;
-
-    packages = bitwarden;
 
     # Bitwarden SSH agent socket (enable "SSH agent" in the Bitwarden desktop app)
     sessionVariables.SSH_AUTH_SOCK = "${mkHomeDirectory username}/.bitwarden-ssh-agent.sock";

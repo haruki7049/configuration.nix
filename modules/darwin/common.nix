@@ -1,9 +1,12 @@
 {
+  flake,
   pkgs,
   ...
 }:
 
 {
+  imports = [ flake.modules.bitwarden.default ];
+
   # Time zone
   time.timeZone = "Asia/Tokyo";
 
