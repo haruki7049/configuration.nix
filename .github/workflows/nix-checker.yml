@@ -1,28 +1,19 @@
 name: nix-checker
-
 on:
   push:
-
 permissions: {}
 
 jobs:
   run-nix-check:
-    runs-on: ${{ matrix.os }}
-
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
-
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7.0.0
-
       - name: Install Nix
         uses: cachix/install-nix-action@v31.6.1
-      - name: Set up cachix.org binary cache
-        uses: cachix/cachix-action@18.0.0
         with:
-          name: haruki7049
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-
+          nix_path: nixpkgs=channel:nixos-unstable
       - name: Run nix flake check
         run: nix flake check --all-systems
