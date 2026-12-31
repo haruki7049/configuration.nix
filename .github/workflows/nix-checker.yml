@@ -19,7 +19,7 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@v31.6.1
       - name: Set up cachix.org binary cache
-        uses: cachix/cachix-action@18.0.0
+        uses: cachix/cachix-action@v18.0.0
         with:
           name: haruki7049
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
