@@ -23,7 +23,7 @@ Use Conventional Commits style prefixes, optionally with a scope:
 
 - `feat:` New program, service, or setting.
 - `fix:` Fixes to broken or wrong settings.
-- `build:` Updates to `flake.nix`, `flake.lock`, `treefmt.nix`, `formatter.nix`, `devshell.nix`, `checks/`, CI workflows, or `scripts/`.
+- `build:` Updates to `flake.nix`, `flake.lock`, `treefmt.nix`, `formatter.nix`, `devshell.nix`, `checks/`, or CI workflows.
 - `refactor:` Restructuring without changing the resulting configuration.
 - `docs:` Updates to README, AGENTS.md, skills, or comments.
 - `style:` Formatting only (`nix fmt`).

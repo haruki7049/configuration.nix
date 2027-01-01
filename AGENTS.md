@@ -42,7 +42,6 @@ The flake outputs are generated from the directory layout by [numtide/blueprint]
   `shell`, `hyprland`, `xdg`, ...); `linux/` and `darwin/` only list which of them each platform imports.
 - `treefmt.nix`: treefmt-nix configuration, used by `formatter.nix` (`nix fmt`), `devshell.nix` (`nix develop`) and
   `checks/treefmt.nix` (`checks.<system>.treefmt`).
-- `scripts/`: Nushell scripts used by CI (pushing to Cachix).
 - `.github/workflows/`: `nix-checker.yml` (`nix flake check --all-systems` on every push), `cachix-push.yml`
   (builds the host closures on pull requests, and also pushes them to Cachix on `main` and tags),
   `dependabot-auto-merge.yml` (enables auto-merge on Dependabot pull requests).
