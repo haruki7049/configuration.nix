@@ -19,7 +19,28 @@ jobs:
     - uses: cachix/install-nix-action@v31.10.6
       with:
         nix_path: nixpkgs=channel:nixos-unstable
-    - name: Run ./scripts/push-artifacts-to-cachix.nu
-      run: nix develop --command ./scripts/push-artifacts-to-cachix.nu
+    # cachix-action only skips the push when the token is missing, so fail explicitly here.
+    - name: Check the Cachix auth token
+      if: github.event_name != 'pull_request'
+      run: |
+        if [ -z "$CACHIX_AUTH_TOKEN" ]; then
+          echo "::error::There are no setting for CACHIX_AUTH_TOKEN environment variable."
+          exit 1
+        fi
       env:
         CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+    # Pushes every path built by the following steps, except on pull requests.
+    - uses: cachix/cachix-action@v18.0.0
+      with:
+        name: haruki7049
+        authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+        skipPush: ${{ github.event_name == 'pull_request' }}
+    - name: Build tuf-chan
+      if: runner.os == 'Linux'
+      run: nix build --no-link '.#nixosConfigurations.tuf-chan.config.system.build.toplevel'
+    - name: Build pana-chama
+      if: runner.os == 'Linux'
+      run: nix build --no-link '.#nixosConfigurations.pana-chama.config.system.build.toplevel'
+    - name: Build enmac
+      if: runner.os == 'macOS'
+      run: nix build --no-link '.#darwinConfigurations.enmac.config.system.build.toplevel'
