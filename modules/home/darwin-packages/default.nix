@@ -43,7 +43,8 @@ let
   media-and-games = [
     pkgs.iina
     pkgs.audacity
-    pkgs.spotify
+    # pkgs.spotify # Temporarily disabled: nixpkgs fetches SpotifyARM64.dmg from
+    # web.archive.org, which answers with HTTP 429 in CI (cachix-push, macos-latest).
     pkgs.prismlauncher
   ];
 in

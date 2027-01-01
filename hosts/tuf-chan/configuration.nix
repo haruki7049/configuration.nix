@@ -88,11 +88,13 @@
     lact.enable = true;
 
     # Ollama
-    ollama.enable = true;
-    ollama.package = pkgs.ollama-vulkan;
+    # Temporarily disabled: the ollama-0.40.26 build fails in CI (cachix-push, ubuntu-latest).
+    # ollama.enable = true;
+    # ollama.package = pkgs.ollama-vulkan;
 
     # nextjs-ollama-llm-ui
-    nextjs-ollama-llm-ui.enable = true;
+    # Temporarily disabled together with Ollama.
+    # nextjs-ollama-llm-ui.enable = true;
   };
 
   environment.systemPackages = [

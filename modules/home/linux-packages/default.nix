@@ -45,7 +45,8 @@ let
   ];
 
   desktop-apps = [
-    pkgs.anki
+    # pkgs.anki # Temporarily disabled: the anki-26.11 build fails in CI (cachix-push,
+    # ubuntu-latest) because meteorjson is not found while resolving orjson.
     pkgs.audacity
     pkgs.spotify
     pkgs.obsidian
