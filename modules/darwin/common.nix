@@ -69,6 +69,6 @@
   system = {
     # Used for backwards compatibility, please read the changelog before changing.
     # $ darwin-rebuild changelog
-    stateVersion = 5;
+    stateVersion = 7;
   };
 }
